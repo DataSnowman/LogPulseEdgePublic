@@ -1,0 +1,8 @@
+allowBuilds:
+  keytar: true
+  '@azure/msal-node-extensions': true
+  '@azure/msal-node-runtime': true
+  '@swc/core': false
+  esbuild: false
+  protobufjs: false
+  tldjs: false

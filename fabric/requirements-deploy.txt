@@ -1,0 +1,5 @@
+azure-storage-file-datalake>=12.18,<13
+python-tds
+certifi
+# python-tds host validation requires the older pyOpenSSL verification API.
+pyOpenSSL<24.3

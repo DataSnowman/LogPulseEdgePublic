@@ -1,0 +1,14 @@
+DEFINE
+    VAR _RiskHistory =
+        SUMMARIZECOLUMNS (
+            'batch_predictions'[scoring_timestamp],
+            /*__FILTER_ARGUMENTS__*/
+            "Scored machines", DISTINCTCOUNT ( 'batch_predictions'[machine_id] ),
+            "Recommended machines", SUM ( 'batch_predictions'[preventive_maintenance_recommended] ),
+            "Average 14-day risk", AVERAGE ( 'batch_predictions'[preventive_maintenance_probability_14d] )
+        )
+
+EVALUATE
+    TOPN ( 30, _RiskHistory, 'batch_predictions'[scoring_timestamp], DESC )
+ORDER BY
+    'batch_predictions'[scoring_timestamp] ASC

@@ -1,0 +1,9 @@
+{
+  "expression": "DirectLake - xraypmLH",
+  "source_url": "https://onelake.dfs.fabric.microsoft.com/00000000-0000-0000-0000-000000000000/00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "LogUploads": {"source_schema": "dbo", "schema": "appdata", "entity": "LogUploads"},
+    "LogRecords": {"source_schema": "dbo", "schema": "appdata", "entity": "LogRecords"},
+    "batch_predictions": {"source_schema": "gold", "schema": "gold", "entity": "batch_predictions"}
+  }
+}

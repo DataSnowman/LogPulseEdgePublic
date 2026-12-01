@@ -1,0 +1,57 @@
+{
+  "synthetic_data_disclosure": "All equipment, events, event codes, and outcomes are synthetic. Event codes prefixed SIM- are not genuine OEM codes.",
+  "equipment_family": "Synthetic Windows Embedded-family acquisition workstations for stationary chest X-ray systems.",
+  "generation_config": {
+    "seed": 20261028,
+    "machine_count": 8,
+    "site_count": 7,
+    "start_date": "2024-01-01",
+    "end_date": "2024-06-28",
+    "average_exams_per_machine_day": 15,
+    "prediction_horizon_days": 14,
+    "temporal_gap_days": 14
+  },
+  "output_contract": {
+    "model_feature_columns": [
+      "exposures_1d",
+      "exposures_7d",
+      "exposures_30d",
+      "cumulative_exposure_count",
+      "cumulative_tube_load_mas",
+      "detector_warnings_7d",
+      "detector_warning_trend_7d",
+      "generator_warnings_7d",
+      "tube_warnings_7d",
+      "storage_warnings_7d",
+      "dicom_failures_7d",
+      "dicom_transfer_latency_mean_7d",
+      "aborted_exposures_7d",
+      "calibration_passes_30d",
+      "calibration_failures_30d",
+      "latest_bad_pixel_count",
+      "bad_pixel_growth_7d",
+      "bad_pixel_growth_30d",
+      "detector_temperature_mean_7d",
+      "kvp_absolute_error_mean_7d",
+      "disk_latency_mean_7d",
+      "repeat_rate_30d",
+      "reject_rate_30d",
+      "days_since_detector_calibration",
+      "days_since_preventive_maintenance"
+    ],
+    "identifiers": [
+      "machine_id",
+      "site_id",
+      "prediction_timestamp"
+    ],
+    "labels": [
+      "failure_within_7d",
+      "failure_within_14d",
+      "failure_within_30d",
+      "days_to_failure",
+      "failure_component",
+      "unplanned_downtime_within_14d",
+      "right_censored"
+    ]
+  }
+}

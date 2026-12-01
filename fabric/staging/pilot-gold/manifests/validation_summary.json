@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "seed": 20261028,
+  "row_counts": {
+    "parsed_events": 47231,
+    "feature_snapshots": 1440,
+    "train": 555,
+    "validation": 180,
+    "test_future_known_assets": 275,
+    "test_unseen_assets": 110
+  },
+  "device_count": 8,
+  "site_count": 7,
+  "time_range": {
+    "start": "2024-01-01",
+    "end": "2024-06-28"
+  },
+  "failure_counts_by_component": {
+    "X_RAY_TUBE": 3,
+    "WORKSTATION_STORAGE": 2,
+    "PACS_INTERFACE": 2,
+    "CALIBRATION_SERVICE": 1,
+    "IMAGE_PROCESSING": 1,
+    "GENERATOR": 5
+  },
+  "positive_label_prevalence_by_split": {
+    "train": 0.147748,
+    "validation": 0.216867,
+    "test_future_known_assets": 0.097561,
+    "test_unseen_assets": 0.170732
+  },
+  "warning_severity_distribution": {
+    "INFORMATION": 45195,
+    "DEBUG": 208,
+    "NOTICE": 542,
+    "WARNING": 1272,
+    "ALERT": 7,
+    "CRITICAL": 7
+  },
+  "missing_value_rates_by_feature": {
+    "exposures_1d": 0.0,
+    "exposures_7d": 0.0,
+    "exposures_30d": 0.0,
+    "cumulative_exposure_count": 0.0,
+    "cumulative_tube_load_mas": 0.0,
+    "detector_warnings_7d": 0.0,
+    "detector_warning_trend_7d": 0.0,
+    "generator_warnings_7d": 0.0,
+    "tube_warnings_7d": 0.0,
+    "storage_warnings_7d": 0.0,
+    "dicom_failures_7d": 0.0,
+    "dicom_transfer_latency_mean_7d": 0.0,
+    "aborted_exposures_7d": 0.0,
+    "calibration_passes_30d": 0.0,
+    "calibration_failures_30d": 0.0,
+    "latest_bad_pixel_count": 0.0,
+    "bad_pixel_growth_7d": 0.038889,
+    "bad_pixel_growth_30d": 0.166667,
+    "detector_temperature_mean_7d": 0.0,
+    "kvp_absolute_error_mean_7d": 0.0,
+    "disk_latency_mean_7d": 0.0,
+    "repeat_rate_30d": 0.0,
+    "reject_rate_30d": 0.0,
+    "days_since_detector_calibration": 0.0,
+    "days_since_preventive_maintenance": 0.44375
+  },
+  "overlap_checks": {
+    "train_validation_machine_overlap": true,
+    "train_unseen_machine_overlap": true,
+    "validation_unseen_machine_overlap": true,
+    "future_known_assets_represented_in_training": true,
+    "unseen_test_matches_manifest": true,
+    "validation_matches_manifest": true,
+    "temporal_gap_meets_horizon": true,
+    "duplicate_event_ids_absent": true,
+    "all_inference_rows_are_label_free": true,
+    "output_schemas_match_manifest": true,
+    "features_are_as_of_prediction_timestamp": true,
+    "generated_timestamps_valid": true,
+    "generation_seed_recorded": true
+  },
+  "machine_membership": {
+    "train": [
+      "XR-CHEST-0003",
+      "XR-CHEST-0004",
+      "XR-CHEST-0005",
+      "XR-CHEST-0006",
+      "XR-CHEST-0008"
+    ],
+    "validation": [
+      "XR-CHEST-0002"
+    ],
+    "unseen_test": [
+      "XR-CHEST-0001",
+      "XR-CHEST-0007"
+    ]
+  }
+}

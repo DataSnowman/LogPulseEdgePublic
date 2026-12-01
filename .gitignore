@@ -1,0 +1,24 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+*.whl
+.env
+.env.*
+!/.env.example
+fabric/build/
+fabric/config/*.local.json
+fabric/config/*.local.json.tmp
+apps/*/rayfin/.deployments.json
+apps/*/rayfin/.temp/
+apps/*/rayfin/.env
+*.bak
+
+# Deployment run artifacts
+fabric/config/targets.local.json.bak-*
+apps/**/rayfin/.deployments.json.bak-*

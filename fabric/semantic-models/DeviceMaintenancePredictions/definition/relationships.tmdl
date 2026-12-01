@@ -1,0 +1,8 @@
+relationship a4a61c26-b629-c2d2-d915-30a482514afc
+	fromColumn: LogUploads.machine_id
+	toColumn: batch_predictions.machine_id
+
+relationship fda8fd5f-066e-c2c8-e90a-dbcf082ce652
+	fromColumn: LogRecords.machine_id
+	toColumn: batch_predictions.machine_id
+

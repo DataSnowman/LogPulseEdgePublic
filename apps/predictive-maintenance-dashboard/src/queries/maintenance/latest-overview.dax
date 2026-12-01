@@ -1,0 +1,21 @@
+DEFINE
+    VAR _LatestScoringTimestamp =
+        CALCULATE (
+            MAX ( 'batch_predictions'[scoring_timestamp] ),
+            REMOVEFILTERS ( 'batch_predictions' )
+        )
+    VAR _LatestScoringFilter =
+        FILTER (
+            ALL ( 'batch_predictions'[scoring_timestamp] ),
+            'batch_predictions'[scoring_timestamp] = _LatestScoringTimestamp
+        )
+
+EVALUATE
+    SUMMARIZECOLUMNS (
+        _LatestScoringFilter,
+        /*__FILTER_ARGUMENTS__*/
+        "Latest scoring timestamp", MAX ( 'batch_predictions'[scoring_timestamp] ),
+        "Scored machines", DISTINCTCOUNT ( 'batch_predictions'[machine_id] ),
+        "Recommended machines", SUM ( 'batch_predictions'[preventive_maintenance_recommended] ),
+        "Average 14-day risk", AVERAGE ( 'batch_predictions'[preventive_maintenance_probability_14d] )
+    )

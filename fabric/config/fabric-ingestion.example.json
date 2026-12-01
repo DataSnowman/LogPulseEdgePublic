@@ -1,0 +1,50 @@
+{
+  "config_version": "1.0.0",
+  "pilot": {"root": "Files/pilot-gold/pilot-4d9821cb9417de00"},
+  "training_tables": {
+    "train": "training.train",
+    "validation": "training.validation",
+    "test_future_known_assets": "training.test_future_known_assets",
+    "test_unseen_assets": "training.test_unseen_assets"
+  },
+  "models": {
+    "experiment_name": "XRayMaintenanceExperiment",
+    "model_name": "XRayMaintenanceModel",
+    "approved_version": "1",
+    "candidate_table": "ops.model_candidates"
+  },
+  "app_source": {
+    "workspace_name": "",
+    "sql_database_name": "",
+    "schema": "dbo"
+  },
+  "tables": {
+    "mirror_source": "appdata.LogRecords",
+    "mirror_uploads": "appdata.LogUploads",
+    "normalized_events": "silver.normalized_events",
+    "dead_letter": "silver.ingestion_dead_letter",
+    "feature_snapshots": "gold.model_feature_snapshots",
+    "batch_watermarks": "ops.batch_watermarks",
+    "predictions": "gold.batch_predictions"
+  },
+  "mirror_columns": {
+    "raw_line": "raw_line", "machine_id": "machine_id", "site_id": "site_id", "submission_id": "upload_id",
+    "file_name": "source_file", "line_number": "line_number", "source_updated_at": "uploaded_at"
+  },
+  "upload_columns": {
+    "id": "id", "line_count": "line_count", "state": "state", "month": "month",
+    "machine_id": "machine_id", "site_id": "site_id"
+  },
+  "processing": {
+    "history_start": "2024-01-01",
+    "as_of_date": "2024-05-31",
+    "max_events_per_device": 100000,
+    "max_scoring_devices": 100,
+    "max_pilot_rows_to_collect": 100000
+  },
+  "batch_notebooks": {
+    "ingestion": "02_operational_ingestion",
+    "scoring": "03_score_operational"
+  },
+  "schedule_enabled": false
+}

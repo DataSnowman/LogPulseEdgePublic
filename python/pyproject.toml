@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xray-predictive-maintenance-data"
+version = "0.2.0"
+description = "Generator-free LogPulseEdge runtime for existing predictive-maintenance data"
+requires-python = ">=3.12,<3.15"
+dependencies = ["scikit-learn>=1.5", "joblib>=1.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

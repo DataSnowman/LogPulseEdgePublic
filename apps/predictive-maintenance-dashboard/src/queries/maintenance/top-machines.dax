@@ -1,0 +1,26 @@
+DEFINE
+    VAR _LatestScoringTimestamp =
+        CALCULATE (
+            MAX ( 'batch_predictions'[scoring_timestamp] ),
+            REMOVEFILTERS ( 'batch_predictions' )
+        )
+    VAR _LatestScoringFilter =
+        FILTER (
+            ALL ( 'batch_predictions'[scoring_timestamp] ),
+            'batch_predictions'[scoring_timestamp] = _LatestScoringTimestamp
+        )
+    VAR _MachineSummary =
+        SUMMARIZECOLUMNS (
+            'batch_predictions'[site_id],
+            'batch_predictions'[machine_id],
+            _LatestScoringFilter,
+            /*__FILTER_ARGUMENTS__*/
+            "14-day maintenance probability", MAX ( 'batch_predictions'[preventive_maintenance_probability_14d] ),
+            "Maintenance recommended", MAX ( 'batch_predictions'[preventive_maintenance_recommended] )
+        )
+
+EVALUATE
+    TOPN ( 15, _MachineSummary, [14-day maintenance probability], DESC, 'batch_predictions'[machine_id], ASC )
+ORDER BY
+    [14-day maintenance probability] DESC,
+    'batch_predictions'[machine_id] ASC

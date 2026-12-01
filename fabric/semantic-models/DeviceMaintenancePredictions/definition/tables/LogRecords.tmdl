@@ -1,0 +1,94 @@
+table LogRecords
+	lineageTag: 19664bb3-d72a-4e1e-b62c-7bf95c03de99
+	sourceLineageTag: [dbo].[LogRecords]
+
+	column id
+		dataType: string
+		lineageTag: bb42df45-e8f8-4a94-8b45-6a8c599f99ed
+		sourceLineageTag: id
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_number
+		dataType: int64
+		formatString: 0
+		lineageTag: f747d824-ec72-421c-8cf2-2bd0d2d7bc98
+		sourceLineageTag: line_number
+		summarizeBy: sum
+		sourceColumn: line_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column machine_id
+		dataType: string
+		lineageTag: c6f6ad43-c271-49f9-8d69-102e1eb84a74
+		sourceLineageTag: machine_id
+		summarizeBy: none
+		sourceColumn: machine_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_line
+		dataType: string
+		lineageTag: fbd2273b-875c-4fa1-8d32-6aad432da518
+		sourceLineageTag: raw_line
+		summarizeBy: none
+		sourceColumn: raw_line
+
+		annotation SummarizationSetBy = Automatic
+
+	column record_key
+		dataType: string
+		lineageTag: fb659423-6c2b-4fcf-aeb6-7fa6928582e8
+		sourceLineageTag: record_key
+		summarizeBy: none
+		sourceColumn: record_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: 778cc119-4b2e-49c4-9f08-21d4efbb1bec
+		sourceLineageTag: site_id
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		lineageTag: 9e3d9dce-9ea7-49f7-a6e2-fe9fd4e018e3
+		sourceLineageTag: source_file
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column upload_id
+		dataType: string
+		lineageTag: 0366387a-6ee6-4080-bdd8-36ed14267992
+		sourceLineageTag: upload_id
+		summarizeBy: none
+		sourceColumn: upload_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column uploaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 530bcf00-9d28-40dc-92ac-d44ac97284b3
+		sourceLineageTag: uploaded_at
+		summarizeBy: none
+		sourceColumn: uploaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LogRecords = entity
+		mode: directLake
+		source
+			entityName: LogRecords
+			schemaName: dbo
+			expressionSource: 'DirectLake - xraypmLH'
+

@@ -1,0 +1,60 @@
+{
+  "source_directory": "python/data",
+  "device_count": 8,
+  "seed": 20261028,
+  "model_feature_columns": [
+    "exposures_1d",
+    "exposures_7d",
+    "exposures_30d",
+    "cumulative_exposure_count",
+    "cumulative_tube_load_mas",
+    "detector_warnings_7d",
+    "detector_warning_trend_7d",
+    "generator_warnings_7d",
+    "tube_warnings_7d",
+    "storage_warnings_7d",
+    "dicom_failures_7d",
+    "dicom_transfer_latency_mean_7d",
+    "aborted_exposures_7d",
+    "calibration_passes_30d",
+    "calibration_failures_30d",
+    "latest_bad_pixel_count",
+    "bad_pixel_growth_7d",
+    "bad_pixel_growth_30d",
+    "detector_temperature_mean_7d",
+    "kvp_absolute_error_mean_7d",
+    "disk_latency_mean_7d",
+    "repeat_rate_30d",
+    "reject_rate_30d",
+    "days_since_detector_calibration",
+    "days_since_preventive_maintenance"
+  ],
+  "row_counts": {
+    "train.csv": 555,
+    "validation.csv": 180,
+    "test_future_known_assets.csv": 275,
+    "test_unseen_assets.csv": 110
+  },
+  "staged_files": [
+    "train.csv",
+    "validation.csv",
+    "test_future_known_assets.csv",
+    "test_unseen_assets.csv",
+    "manifests/split_manifest.json",
+    "manifests/generation_config.json",
+    "manifests/validation_summary.json"
+  ],
+  "sealed_outcomes_staged": false,
+  "source_commit": "868053f798fd400088b793e30726e81fc595a70e",
+  "source_dirty": true,
+  "sha256": {
+    "train.csv": "b1f6b4c6b7791c8a8d8740150a92ff17c1e9ad1764c8fefb4acdc7d31fce67ff",
+    "validation.csv": "2614c5321875bda2d5bb2b80f8e09e579ec12fea4ec4b1159da5b4ba452df925",
+    "test_future_known_assets.csv": "3b0c5731de1687b5d8056eace863bf9e3f9ae9e96b70ed941a2aec3a893c2466",
+    "test_unseen_assets.csv": "3d60c0c376088f0b43d9855093102dc368b76892dc449f76dde2dedf9289437f",
+    "manifests/split_manifest.json": "bff7b875b25326fc6064a8192549979b532eb92d0fd7c973075d01c185bdda2c",
+    "manifests/generation_config.json": "e1aa3775410d9661a4ac37cf7c1d49b19452111a4a564d9bb9eed6af53564262",
+    "manifests/validation_summary.json": "fbd4e2548d00ea989b55feb20293546a9219ac4b2cf85af5dcff2a93764bb0ba"
+  },
+  "dataset_version": "pilot-4d9821cb9417de00"
+}

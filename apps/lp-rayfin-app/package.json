@@ -1,0 +1,33 @@
+{
+  "name": "lp-rayfin-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rayfin dev",
+    "dev:frontend": "vite",
+    "check:contracts": "node scripts/check-contracts.mjs",
+    "check:backend": "tsc --build rayfin/tsconfig.json --force && node --input-type=module -e \"await import('./rayfin/.temp/compiled/data/schema.js')\"",
+    "check:types": "tsc --noEmit --pretty false",
+    "build": "npm run check:types && vite build",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "check": "npm run test && npm run check:contracts && npm run check:backend && npm run build"
+  },
+  "dependencies": {
+    "@microsoft/rayfin-auth-provider-fabric": "1.36.2",
+    "@microsoft/rayfin-client": "1.36.2",
+    "@microsoft/rayfin-core": "1.36.2",
+    "@microsoft/rayfin-connectors": "1.36.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@microsoft/rayfin-cli": "1.36.2",
+    "@microsoft/rayfin-local-dev": "1.36.2",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.4"
+  }
+}

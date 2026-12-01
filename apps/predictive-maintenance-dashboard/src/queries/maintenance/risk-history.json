@@ -1,0 +1,52 @@
+{
+    "mark": {
+        "type": "line",
+        "point": {
+            "filled": true,
+            "size": 48
+        }
+    },
+    "encoding": {
+        "x": {
+            "field": "ScoringTimestamp",
+            "type": "temporal",
+            "axis": {
+                "title": null,
+                "format": "%b %d"
+            }
+        },
+        "y": {
+            "field": "AverageRisk",
+            "type": "quantitative",
+            "axis": {
+                "format": ".0%",
+                "title": "Average 14-day risk"
+            }
+        },
+        "tooltip": [
+            {
+                "field": "ScoringTimestamp",
+                "type": "temporal",
+                "title": "Scoring timestamp"
+            },
+            {
+                "field": "ScoredMachines",
+                "type": "quantitative",
+                "title": "Scored machines"
+            },
+            {
+                "field": "RecommendedMachines",
+                "type": "quantitative",
+                "title": "Recommended machines"
+            },
+            {
+                "field": "AverageRisk",
+                "type": "quantitative",
+                "format": ".1%",
+                "title": "Average 14-day risk"
+            }
+        ]
+    },
+    "width": "container",
+    "height": "container"
+}

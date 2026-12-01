@@ -1,0 +1,55 @@
+{
+    "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 170,
+        "style": "scatter"
+    },
+    "encoding": {
+        "x": {
+            "field": "AverageRisk",
+            "type": "quantitative",
+            "axis": {
+                "format": ".0%",
+                "title": "Average 14-day risk"
+            }
+        },
+        "y": {
+            "field": "RecommendedMachines",
+            "type": "quantitative",
+            "axis": {
+                "title": "Recommended machines"
+            }
+        },
+        "color": {
+            "field": "Site",
+            "type": "nominal",
+            "legend": null
+        },
+        "tooltip": [
+            {
+                "field": "Site",
+                "type": "nominal",
+                "title": "Site"
+            },
+            {
+                "field": "ScoredMachines",
+                "type": "quantitative",
+                "title": "Scored machines"
+            },
+            {
+                "field": "RecommendedMachines",
+                "type": "quantitative",
+                "title": "Recommended machines"
+            },
+            {
+                "field": "AverageRisk",
+                "type": "quantitative",
+                "format": ".1%",
+                "title": "Average 14-day risk"
+            }
+        ]
+    },
+    "width": "container",
+    "height": "container"
+}

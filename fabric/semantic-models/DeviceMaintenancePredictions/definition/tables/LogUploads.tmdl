@@ -1,0 +1,112 @@
+table LogUploads
+	lineageTag: 5c6a194b-4e57-48fd-b0a5-68b9d2933e54
+	sourceLineageTag: [dbo].[LogUploads]
+
+	column id
+		dataType: string
+		lineageTag: d38f2987-67b1-4e8c-b3be-0d69d9a1e08e
+		sourceLineageTag: id
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column file_name
+		dataType: string
+		lineageTag: 057f9e34-f177-4a7d-96b2-6d2f3b4664b7
+		sourceLineageTag: file_name
+		summarizeBy: none
+		sourceColumn: file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column file_sha256
+		dataType: string
+		lineageTag: e7cb6647-3434-46a1-98e4-011e4f4dda10
+		sourceLineageTag: file_sha256
+		summarizeBy: none
+		sourceColumn: file_sha256
+
+		annotation SummarizationSetBy = Automatic
+
+	column idempotency_key
+		dataType: string
+		lineageTag: 920b196e-a8a5-4545-9d0b-24360b510913
+		sourceLineageTag: idempotency_key
+		summarizeBy: none
+		sourceColumn: idempotency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b4b1a31-60c1-4a45-bb0c-ad4516df70cc
+		sourceLineageTag: line_count
+		summarizeBy: sum
+		sourceColumn: line_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column machine_id
+		dataType: string
+		lineageTag: 65956a52-ff14-457e-9d4a-0a7a54bc7f28
+		sourceLineageTag: machine_id
+		summarizeBy: none
+		sourceColumn: machine_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: string
+		lineageTag: 99ed1365-ca8a-4648-a94f-db122c821468
+		sourceLineageTag: month
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: 5789afa2-9ae6-4bf3-89e3-87cfe373dc1d
+		sourceLineageTag: site_id
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_system
+		dataType: string
+		lineageTag: 6b68b517-860c-493f-99f1-6ae200a1c099
+		sourceLineageTag: source_system
+		summarizeBy: none
+		sourceColumn: source_system
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 93af0ec8-4f5e-436e-8ae4-57758a39b05d
+		sourceLineageTag: state
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column uploaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8102e272-c7c9-4424-bf39-ffe101c18d42
+		sourceLineageTag: uploaded_at
+		summarizeBy: none
+		sourceColumn: uploaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LogUploads = entity
+		mode: directLake
+		source
+			entityName: LogUploads
+			schemaName: dbo
+			expressionSource: 'DirectLake - xraypmLH'
+

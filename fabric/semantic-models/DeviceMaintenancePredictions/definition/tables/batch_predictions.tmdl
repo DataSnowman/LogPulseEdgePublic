@@ -1,0 +1,97 @@
+table batch_predictions
+	lineageTag: a8b46b19-3297-42e5-b3d4-a0f8976dd1fd
+	sourceLineageTag: [gold].[batch_predictions]
+
+	column machine_id
+		dataType: string
+		lineageTag: 8aaccbbb-14f5-457c-9af3-413266b4cc4c
+		sourceLineageTag: machine_id
+		summarizeBy: none
+		sourceColumn: machine_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: f7c267f1-effb-4924-be1c-7c111de0f824
+		sourceLineageTag: site_id
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column prediction_timestamp
+		dataType: string
+		lineageTag: 05be41d2-6b7e-4ae7-b26a-da73e6cba064
+		sourceLineageTag: prediction_timestamp
+		summarizeBy: none
+		sourceColumn: prediction_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column preventive_maintenance_probability_14d
+		dataType: double
+		lineageTag: 2fc76e3b-7719-4a6e-893e-ef9b5d13ffed
+		sourceLineageTag: preventive_maintenance_probability_14d
+		summarizeBy: sum
+		sourceColumn: preventive_maintenance_probability_14d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column preventive_maintenance_recommended
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d7ccd8e-77d8-4739-b69c-04721987f5f3
+		sourceLineageTag: preventive_maintenance_recommended
+		summarizeBy: sum
+		sourceColumn: preventive_maintenance_recommended
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_version
+		dataType: string
+		lineageTag: c2d8fe8f-75a9-4979-b7ee-9516d93ec152
+		sourceLineageTag: model_version
+		summarizeBy: none
+		sourceColumn: model_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column scoring_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 62152405-d7e6-44c9-9bab-9c7456e121d7
+		sourceLineageTag: scoring_timestamp
+		summarizeBy: none
+		sourceColumn: scoring_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_watermark
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c754eeb4-76c1-4ee0-a3ee-25fbdb52a1b4
+		sourceLineageTag: source_watermark
+		summarizeBy: none
+		sourceColumn: source_watermark
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_run_id
+		dataType: string
+		lineageTag: dff66ec2-f413-4ed3-a4e7-1d3f5becdfe9
+		sourceLineageTag: model_run_id
+		summarizeBy: none
+		sourceColumn: model_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition batch_predictions = entity
+		mode: directLake
+		source
+			entityName: batch_predictions
+			schemaName: gold
+			expressionSource: 'DirectLake - xraypmLH'
+

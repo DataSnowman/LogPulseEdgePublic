@@ -1,0 +1,34 @@
+id: predictivemaintenancedashboard
+name: PredictiveMaintenanceDashboard
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+  data:
+    enabled: false
+  storage:
+    enabled: false
+  staticHosting:
+    enabled: true
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+    assetAccess: protected
+  functions:
+    enabled: false
+connectors:
+  - name: maintenance
+    type: fabric-semanticmodel
+    config:
+      workspaceId: 00000000-0000-0000-0000-000000000000
+      itemId: 00000000-0000-0000-0000-000000000000
+    auth:
+      type: delegated
+    version: "1"
+    operations:
+      - name: executeQuery

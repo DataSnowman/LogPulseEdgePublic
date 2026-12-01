@@ -1,0 +1,57 @@
+DEFINE
+    VAR _SelectedSites =
+        CALCULATETABLE (
+            VALUES ( 'batch_predictions'[site_id] )
+            /*__SITE_VALUE_FILTERS__*/
+        )
+    VAR _SelectedMachines =
+        CALCULATETABLE (
+            VALUES ( 'batch_predictions'[machine_id] )
+            /*__MACHINE_VALUE_FILTERS__*/
+        )
+    VAR _HasSiteFilter =
+        CALCULATE (
+            ISFILTERED ( 'batch_predictions'[site_id] )
+            /*__SITE_CHECK_FILTERS__*/
+        )
+    VAR _HasMachineFilter =
+        CALCULATE (
+            ISFILTERED ( 'batch_predictions'[machine_id] )
+            /*__MACHINE_CHECK_FILTERS__*/
+        )
+    VAR _SelectedUploadPairs =
+        FILTER (
+            ALL ( 'LogUploads'[site_id], 'LogUploads'[machine_id] ),
+            ( NOT _HasSiteFilter
+                || CONTAINSROW ( _SelectedSites, 'LogUploads'[site_id] ) )
+                && ( NOT _HasMachineFilter
+                    || CONTAINSROW ( _SelectedMachines, 'LogUploads'[machine_id] ) )
+        )
+    VAR _LatestUploads =
+        TOPN (
+            50,
+            CALCULATETABLE (
+                'LogUploads',
+                _SelectedUploadPairs
+            ),
+            'LogUploads'[uploaded_at], DESC,
+            'LogUploads'[id], ASC
+        )
+    VAR _UploadRows =
+        SELECTCOLUMNS (
+            _LatestUploads,
+            "Uploaded at", 'LogUploads'[uploaded_at],
+            "Site", 'LogUploads'[site_id],
+            "Machine", 'LogUploads'[machine_id],
+            "File name", 'LogUploads'[file_name],
+            "Upload state", 'LogUploads'[state],
+            "Line count", 'LogUploads'[line_count]
+        )
+
+EVALUATE
+    _UploadRows
+ORDER BY
+    [Uploaded at] DESC,
+    [File name] ASC,
+    [Site] ASC,
+    [Machine] ASC

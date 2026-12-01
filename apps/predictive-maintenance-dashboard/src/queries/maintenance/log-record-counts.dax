@@ -1,0 +1,50 @@
+DEFINE
+    VAR _SelectedSites =
+        CALCULATETABLE (
+            VALUES ( 'batch_predictions'[site_id] )
+            /*__SITE_VALUE_FILTERS__*/
+        )
+    VAR _SelectedMachines =
+        CALCULATETABLE (
+            VALUES ( 'batch_predictions'[machine_id] )
+            /*__MACHINE_VALUE_FILTERS__*/
+        )
+    VAR _HasSiteFilter =
+        CALCULATE (
+            ISFILTERED ( 'batch_predictions'[site_id] )
+            /*__SITE_CHECK_FILTERS__*/
+        )
+    VAR _HasMachineFilter =
+        CALCULATE (
+            ISFILTERED ( 'batch_predictions'[machine_id] )
+            /*__MACHINE_CHECK_FILTERS__*/
+        )
+    VAR _SelectedLogPairs =
+        FILTER (
+            ALL ( 'LogRecords'[site_id], 'LogRecords'[machine_id] ),
+            ( NOT _HasSiteFilter
+                || CONTAINSROW ( _SelectedSites, 'LogRecords'[site_id] ) )
+                && ( NOT _HasMachineFilter
+                    || CONTAINSROW ( _SelectedMachines, 'LogRecords'[machine_id] ) )
+        )
+    VAR _LogRecordCounts =
+        CALCULATETABLE (
+            SUMMARIZECOLUMNS (
+                ROLLUPADDISSUBTOTAL (
+                    ROLLUPGROUP (
+                        'LogRecords'[site_id],
+                        'LogRecords'[machine_id]
+                    ),
+                    "IsGrandTotal"
+                ),
+                "Log record count", COUNTROWS ( 'LogRecords' )
+            ),
+            _SelectedLogPairs
+        )
+
+EVALUATE
+    _LogRecordCounts
+ORDER BY
+    [Log record count] DESC,
+    'LogRecords'[site_id] ASC,
+    'LogRecords'[machine_id] ASC
