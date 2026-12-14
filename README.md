@@ -1,4 +1,4 @@
-# LogPulseEdgev3
+# LogPulseEdgePublic
 
 A one-command accelerator that deploys the **LogPulse predictive-maintenance demo** to
 Microsoft Fabric: an uploader App backed by a Fabric SQL database, an ML Lakehouse with
@@ -6,9 +6,9 @@ trained and scored data, a Direct Lake semantic model and a protected dashboard.
 Think **ARM/Bicep-style deployment**: give it your targets, and it creates everything.
 
 **Fully automated, no manual steps after sign-in.** Run it from GitHub Copilot
-or a terminal. Derived from LogPulseEdgev2, which stopped at a manual
+or a terminal. Derived from LogPulseEdgev3, which stopped at a manual
 notebook checkpoint; v3 runs the notebooks and the Direct Lake framing for you.
-Deployment time varies by host and Fabric capacity; see [measured findings](findings.md).
+Deployment time varies by host and Fabric capacity.
 
 ## What you get
 
